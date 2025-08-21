@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KOI - Kích hoạt bảo hành</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: #fff5f8;
+      text-align: center;
+    }
+
+    header {
+      background: #f8bbd0;
+      padding: 15px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .container {
+      padding: 30px 20px;
+    }
+
+    h1 {
+      color: #d63384;
+      margin-bottom: 20px;
+    }
+
+    p.desc {
+      font-size: 15px;
+      margin-bottom: 25px;
+      color: #555;
+    }
+
+    input {
+      padding: 12px;
+      width: 80%;
+      max-width: 320px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    button {
+      padding: 12px 20px;
+      background: #d63384;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover { background: #c2185b; }
+
+    /* --- Popup overlay --- */
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(255,255,255,0.95);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .success-box {
+      background: #fff0f6;
+      border-radius: 16px;
+      padding: 30px 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      max-width: 380px;
+      width: 90%;
+    }
+
+    .success-title {
+      font-size: 22px;
+      color: #d63384;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .info {
+      font-size: 16px;
+      color: #333;
+      margin: 8px 0;
+      font-weight: 500;
+    }
+    .info .icon {
+      font-size: 18px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .note {
+      margin: 18px 0;
+      font-size: 15px;
+      color: #444;
+      line-height: 1.4;
+    }
+
+    .note a {
+      color: #d63384;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .chat-btn {
+      display: block;
+      margin: 12px auto;
+      padding: 12px 20px;
+      background: linear-gradient(90deg,#ff85a2,#d63384);
+      color: #fff;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      width: fit-content;
+    }
+
+    .close-btn {
+      margin-top: 10px;
+      padding: 8px 16px;
+      background: #ccc;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .thanks {
+      margin-top: 20px;
+      font-style: italic;
+      color: #d63384;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <header>KOI - Kích hoạt bảo hành</header>
+
+  <div class="container">
+    <h1>Kích hoạt bảo hành</h1>
+    <p class="desc">Vui lòng nhập mã đơn hàng được shop cung cấp để kích hoạt bảo hành</p>
+    <input type="text" id="orderInput" placeholder="Nhập mã đơn hàng...">
+    <br>
+    <button onclick="activate()">Kích hoạt</button>
+  </div>
+
+  <!-- Overlay -->
+  <div id="overlay" class="overlay">
+    <div class="success-box">
+      <h2 class="success-title">Kích hoạt bảo hành thành công!</h2>
+
+      <div class="info">
+        <span class="icon">🆔</span> Mã đơn hàng: <strong id="showOrder"></strong>
+      </div>
+      <div class="info">
+        <span class="icon">📅</span> Ngày kích hoạt: <strong id="showDate"></strong>
+      </div>
+
+      <p class="note">
+        📸 Hãy chụp màn hình thông báo này và gửi lại fanpage<br>
+        <a href="https://www.facebook.com/koishopQuatang" target="_blank">KOI Quà Tặng</a>
+      </p>
+
+      <a class="chat-btn" href="https://m.me/koishopQuatang" target="_blank">💬 Chat với fanpage</a>
+      <div class="close-btn" onclick="closePopup()">Đóng</div>
+      <div class="thanks">✨ Cảm ơn bạn đã tin tưởng KOI ✨</div>
+    </div>
+  </div>
+
+  <script>
+    function activate() {
+      const order = document.getElementById('orderInput').value.trim();
+      if(order === "") {
+        alert("Vui lòng nhập mã đơn hàng!");
+        return;
+      }
+      document.getElementById('showOrder').innerText = order;
+      const today = new Date();
+      const dateStr = today.toLocaleDateString('vi-VN');
+      document.getElementById('showDate').innerText = dateStr;
+      document.getElementById('overlay').style.display = 'flex';
+    }
+
+    function closePopup() {
+      document.getElementById('overlay').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
